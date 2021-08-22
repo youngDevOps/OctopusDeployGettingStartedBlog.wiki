@@ -1,4 +1,4 @@
-##What is CI/CD?
+## What is CI/CD?
 
 You will often hear the term CI/CD and more commonly CI/CD pipelines a lot in the infrastructure and DevOps Community.
 
