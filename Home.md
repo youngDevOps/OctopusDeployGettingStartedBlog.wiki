@@ -19,6 +19,7 @@
 - [SQL Server Express Basic](https://download.microsoft.com/download/7/c/1/7c14e92e-bdcb-4f89-b7cf-93543e7112d1/SQLEXPR_x64_ENU.exe?WT.mc_id=-blog-scottha)
 - A [Slack Workspace](https://slack.com/intl/en-gb/help/articles/206845317-Create-a-Slack-workspace)
 - A [Microsoft Azure](https://azure.microsoft.com/en-gb/free/) account with credits or payment card
+- [Azure CLI ](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli) installed and setup with your Azure Account.
 
 ## Next Steps
 
