@@ -1,8 +1,8 @@
 ## Congratulations!
 
-You now have successfully ran your first deployment!
+## You now have successfully ran your first deployment!
 
-By following the technical blog you have:
+### By following the technical blog you have:
 
 - Learned About CI/CD pipelines and Octopus Deploy
 - Installed all relevant software
@@ -12,4 +12,8 @@ By following the technical blog you have:
 
 There is plenty more to Octopus Deploy, this only scratches the surface.
 
-Add further reading.
+### Further Reading
+
+- [Octopus Deploy features](https://octopus.com/features)
+- [Octopus Deploy Docs](https://octopus.com/docs)
+- [Octopus Deploy Blog](https://octopus.com/blog)
