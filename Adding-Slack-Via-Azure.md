@@ -2,72 +2,72 @@
 
 ## Introduction 
 
-Within Octopus Deploy you can use Subscription based webhooks to notify you different things within Octopus Deploy. 
+Within Octopus Deploy you can use **Subscription based webhooks** to notify you different things within Octopus Deploy. 
 One Example of this is when a Deployment is complete.
 
-In this example, we will be using Slack as our endpoint to receive messages. Azure functions in the backend with Github actions to build the function.
+In this example, we will be using **Slack **as our endpoint to receive messages. **Azure functions** in the backend with **Github actions** to build the function.
 
 
 ## Configuring a Webhook within Octopus Subscriptions
 
-You can configure a subscription within Octopus to do a whole host of things. In this example we will send a slack message to any events that occur against:
+You can configure a **subscription** within Octopus to do a whole host of things. In this example we will send a slack message to any events that occur against:
 
-- User
-- User Role
-- Scoped User Role
+- **User**
+- **User Role**
+- **Scoped User Role**
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/1st(Subsscription+configuration).PNG)
 
-Initially, the Payload URL is set to a value on RequestBin. This provides access to the JSON being sent by Octopus before the function is built.
+Initially, the **Payload URL** is set to a value on **RequestBin**. This provides access to the **JSON** being sent by Octopus before the function is built.
 
 ## Configuring the Slack App
 
-A slack app must be configured to enable a message to be sent through to Slack.
+A **slack app** must be configured to enable a message to be sent through to Slack.
 
 - In Slack (Online log in, not apps), go to [Your Apps](https://api.slack.com/apps) and click Create New App.
-- Enter an app name, select your Development Slack Workspace of choice and click Create App:
+- Enter an **app name**, select your **Development Slack Workspace** of choice and click **Create App**:
 
-(screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/2nd+(Create+Slack+App).PNG)
 
 - Select **Incoming Webhooks** from the **Add features and functionality** secion:
 
-(Screnshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/3+(Webhooks).PNG)
 
 - Click **Add New Webhook to Workspace**
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/4+(New+webhook+to+workspace).PNG)
 
 - Select the Slack channel to post the Octopus Deploy Messages in:
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/5+(Slack+Channel).PNG)
 
-- Copy the **webhook URL**, this is the value for the **SLACK_URL_APIKEY** environment variable on the Azure Function App:
+- Copy the **webhook URL**, this is the value for the **SLACK_URL_APIKEY** environment variable on the **Azure Function App**:
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/6+(Webhook+URL).PNG)
 
 # Adding Azure
 
 ## Create the Function App in Azure 
 
-The function app can be created via the [Azure Portal ](https://portal.azure.com/#home) or the [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/?view=azure-cli-latest)
+The **function app** can be created via the [Azure Portal ](https://portal.azure.com/#home) or the [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/?view=azure-cli-latest)
 
-For this example, we will be using the Azure CLI. You need to download and log in to your Azure Account.
+For this example, we will be using the [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli). You need to download and log in to your Azure Account.
 
-- Create the resource group to contain the Function App:
+- Create the** resource group** to contain the **Function App**:
 
 `az group create -l westeurope -n OctopusFunctions`
 
-- Create the storage account for the Function App to use:
+- Create the** storage account** for the **Function App** to use:
 
 `az storage account create -n octofuncstorage -g OctopusFunctions --sku Standard_LRS -l westeurope`
 
-- Create the Function App itself:
+- Create the **Function App** itself:
 
 `az functionapp create -g OctopusFunctions -n SubscriptionHandler -s octofuncstorage --functions-version 3 --runtime dotnet  --consumption-plan-location westeurope`
 
 ## Adding the Function App Code:
 
-An Octopus Subscription has been created and set up to RequestBin. Below is the resulting JSON payload following creation of a new Service Account User:
+An **Octopus Subscription** has been created and set up to **RequestBin**. Below is the resulting **JSON payload** following creation of a new **Service Account User**:
 
 `{
     "Timestamp": "2020-04-16T15:19:42.5410789+00:00",
@@ -154,12 +154,14 @@ An Octopus Subscription has been created and set up to RequestBin. Below is the 
 }
 `
 
-In the above JSON sample, the items used in the slack message are:
 
-- Payload.Event.Message
-- Payload.Event.SpaceId
-- Payload.Event.Username
-- Payload.ServerUri
+
+In the above **JSON sample**, the items used in the slack message are:
+
+- **Payload.Event.Message**
+- **Payload.Event.SpaceId**
+- **Payload.Event.Username**
+- **Payload.ServerUri**
 
 To utilise these items easily, you need to create a class **OctoMessage** to hold them:
 
@@ -273,28 +275,27 @@ Before pushing to Azure, the function can be tested locally (Make sure the Azure
     "FUNCTIONS_WORKER_RUNTIME": "dotnet",
     "SLACK_URI_APIKEY":"https://hooks.slack.com/services/XXXXXXXX/XXXXXX/XXXXXXXXXXXXXXX"
   }
-}
-`
+}`
 
-Hit F5 to compile and run the app, A URL will be output to the terminal to which a **POST** test request can be sent:
+Hit **F5** to compile and run the app, A URL will be output to the terminal to which a **POST** test request can be sent:
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/7+(Azure+Compile).PNG)
 
 You can use [Postman](https://www.postman.com/) to send a test request by passing in a test JSON payload.
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/8+Postman+test.PNG)
 
 IF configured correctly, it should return **200 OK**, and the message will appear in Slack!
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/9+(200+ok).PNG)
 
 ## Build the Azure App Function
 
-You can build your Azure functions in a number of ways. In this example, we will use [Github Actions](https://github.com/features/actions) to build the function code, package it, push it to Octopus and deploy it to Azure.
+You can **build** your Azure functions in a number of ways. In this example, we will use [Github Actions](https://github.com/features/actions) to build the function code, package it, push it to Octopus and deploy it to Azure.
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/10+(Guthub+Action).PNG)
 
-The build YAML can be found in **.github/workflows/AzureSlackFunction.yaml** in the [samples repo](http://g.octopushq.com/SamplesSubscriptionsRepo)
+The** build YAML** can be found in **.github/workflows/AzureSlackFunction.yaml** in the [samples repo](http://g.octopushq.com/SamplesSubscriptionsRepo)
 
 ## Deploying the Azure App Function
 
@@ -302,20 +303,20 @@ The Azure Function App created here is deployed via Octopus. Using a deployment 
 
 - Create a project to deploy your function app. The project has two steps:
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/11+(Deployment).PNG)
 
 - Deploy the **Azure Function App**
-- Set the environment variable for the **SLACK_URL_APIKEY**
+- Set the **environment variable** for the **SLACK_URL_APIKEY**
 
 ## Test the subscription
 
-If an Octopus user is changed, the change should show in an audit trail.
+If an **Octopus user** is changed, the change should show in an audit trail.
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/12+(Testing+Octopus).PNG)
 
-The message will be sent from the subscription webhook to the Azure Function App in Azure and then to Slack.
+The message will be sent from the **subscription webhook** to the **Azure Function** App in Azure and then to Slack.
 
-(Screenshot)
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Azure+Slack/13+(Testing+Slack).PNG)
 
 
 
