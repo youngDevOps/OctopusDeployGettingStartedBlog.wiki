@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Welcome to your first deployment with Octopus Deploy. In this section, you will configure your first deployment to run Hello World
+Welcome to your first deployment with Octopus Deploy. In this section, you will configure your first deployment to run Hello (plus your first name)
 
 ## Configuration
 
@@ -61,7 +61,7 @@ Click create your first environments.
 - Within Execution Location, Select run on the Octopus Server
 - In Script Source, select Inline source code (with optional package references)
 - Choose your language of choice to run Hello World e.g. PowerShell
-- Add your Hello World Code for example in Bash: `echo "Hello, World!"`
+- Add your Hello World Code for example in Bash: `echo "Hello, Ethan!"`
 
 (Screenshot)
 
@@ -88,7 +88,7 @@ Now that you have created a environment, project and added a Hello World Script.
 
 (Screenshot)
 
-- Click logs to see that Hello World has ran!
+- Click logs to see that Hello, (Your name) has ran!
 
 
 
