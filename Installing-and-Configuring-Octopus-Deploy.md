@@ -56,7 +56,7 @@ To configure Octopus Deploy follow the following steps after loading up Octopus 
 
 - **Web Portal** - You can configure the HTTP listening port and virtual directory. 
 
-https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Octopus+Deploy+Set+up/Octopus+Deploy+Web+portal+set+up+screen.PNG
+![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Octopus+Deploy+Set+up/Octopus+Deploy+Web+portal+set+up+screen.PNG)
 
 - **Authentication** - Can be done via Username and password or windows authentication. I've used Username and Password
 
@@ -84,8 +84,6 @@ Active Directory Login
 ## Octopus Deploy Web Portal
 
 - Open in browser with browser http://localhost:80/
-
-![](https://octopusdeployblogimages.s3.eu-west-2.amazonaws.com/Octopus+Web+Portal/SQL+Server+intial+welcome+page.PNG)
 
 - **Log in** with the credentials set earlier
 
